@@ -1,3 +1,5 @@
+This is simply a record of trying to manually convert pytorch weights to keras weights for a simple network. Specifically, I was interested in the work of [Han Peng, Weikang Gong, Christian F. Beckmann, Andrea Vedaldi, and Stephen M Smith, Accurate brain age prediction with lightweight deep neural networks, biorxiv, 2010.](https://www.biorxiv.org/content/10.1101/2019.12.17.879346v1) with the architecture and weights available [here](https://github.com/ha-ha-ha-han/UKBiobank_deep_pretrain).
+
 ```
 # First clone the repo:
 #
