@@ -16,30 +16,6 @@ import matplotlib.pyplot as plt
 
 import antspynet
 
-
-# # https://github.com/keras-team/keras/blob/master/keras/utils/conv_utils.py#L62-L82
-
-# # We need the following function to convert the convolution kernels from channel
-# # first (pytorch) to channel last (keras)
-
-# def convert_kernel(kernel):
-#     """Converts a Numpy kernel matrix from Theano format to TensorFlow format.
-#     Also works reciprocally, since the transformation is its own inverse.
-#     # Arguments
-#         kernel: Numpy array (3D, 4D or 5D).
-#     # Returns
-#         The converted kernel.
-#     # Raises
-#         ValueError: in case of invalid kernel shape or invalid data_format.
-#     """
-#     kernel = np.asarray(kernel)
-#     if not 3 <= kernel.ndim <= 5:
-#         raise ValueError('Invalid kernel shape:', kernel.shape)
-#     slices = [slice(None, None, -1) for _ in range(kernel.ndim)]
-#     no_flip = (slice(None, None), slice(None, None))
-#     slices[-2:] = no_flip
-#     return np.copy(kernel[tuple(slices)])
-
 # Create the Pytorch model and load the weights
 pytorch_model = SFCN()
 pytorch_model = torch.nn.DataParallel(pytorch_model)
@@ -100,14 +76,20 @@ pytorch_model.load_state_dict(torch.load(fp_, map_location=torch.device('cpu')))
 # )
 
 pytorch_weights = list(pytorch_model.parameters())
-# len(pytorch_weights) = 26
+# >>> len(pytorch_weights) 
+# [1] 26
 #
 # For each *sequential* layer, the first two are the weights and bias of the conv. kernel
-#   pytorch_weights[0].shape = torch.Size([32, 1, 3, 3, 3])
-#   pytorch_weights[1].shape = torch.Size([32])
+# >>> pytorch_weights[0].shape 
+# torch.Size([32, 1, 3, 3, 3])
+# >>> pytorch_weights[1].shape
+# torch.Size([32])
+#
 # The next two belong to the batch normalization
-#   pytorch_weights[2].shape = torch.Size([32])
-#   pytorch_weights[3].shape = torch.Size([32])
+# >>> pytorch_weights[2].shape
+# [1] torch.Size([32])
+# >>> pytorch_weights[3].shape
+# [1] torch.Size([32])
 
 keras_model = antspynet.create_simple_fully_convolutional_network_model_3d((None, None, None, 1))
 
