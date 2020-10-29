@@ -14,7 +14,7 @@ atropos = antspynet.deep_atropos(t1, do_preprocessing=True, verbose=True)
 # Kelly Kapowski cortical thickness
 
 kk_segmentation = atropos['segmentation_image']
-kk_segmentation = kk_segmentation[kk_segmentation == 4] = 3
+kk_segmentation[kk_segmentation == 4] = 3
 gray_matter = atropos['probability_images'][2] 
 white_matter = (atropos['probability_images'][3] + atropos['probability_images'][4]) 
 kk = ants.kelly_kapowski(s=kk_segmentation, g=gray_matter, w=white_matter, 
